@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KNGL Forma | Orijinal Forma, Krampon & Spor Giyim Mağazası</title>
+<meta name="description" content="Liverpool, Galatasaray, Inter, Arsenal, Barcelona ve Juventus 2024/25 sezonu formaları, retro koleksiyonlar ve profesyonel kramponlar.">
+<link rel="icon" href="img/logoo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap">
+<style>
+:root {
+  --bg: #f4f5f2;
+  --card: #ffffff;
+  --ink: #111210;
+  --mut: #62665e;
+  --line: #e0e2dc;
+  --y: #ffd400;
+  --y-hover: #f0c600;
+  --club: #ffd400;
+  --tint: #eceee8;
+  --red: #d91c2b;
+  --green: #16803c;
+  --shadow-sm: 0 2px 8px rgba(17,18,16,0.04);
+  --shadow-md: 0 10px 28px rgba(17,18,16,0.08);
+  --shadow-lg: 0 24px 60px rgba(17,18,16,0.18);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+  font: 15px/1.55 "Barlow", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.w { max-width: 1280px; margin: auto; padding: 0 20px; }
+h1, h2, h3, .pr, .num, .display {
+  font-family: "Big Shoulders Display", Impact, sans-serif;
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+}
+
+/* Top Announcement Bar */
+.top {
+  background: var(--ink);
+  color: #e2e3de;
+  font-size: 0.82rem;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.top .w {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  gap: 12px;
+}
+.top-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.top-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--y);
+  box-shadow: 0 0 0 3px rgba(255,212,0,0.22);
+}
+.top-links { display: flex; gap: 18px; }
+.top-links a { text-decoration: none; transition: color 0.15s; }
+.top-links a:hover { color: var(--y); }
+
+/* Header */
+header.m {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.hd {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.lg {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.lg img { height: 48px; width: 48px; object-fit: contain; }
+.lg-txt {
+  display: flex;
+  flex-direction: column;
+}
+.lg-txt strong {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-size: 1.45rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.lg-txt span {
+  font-size: 0.72rem;
+  color: var(--mut);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.srch {
+  flex: 1;
+  max-width: 540px;
+  margin: 0 auto;
+  position: relative;
+}
+.srch svg {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  color: var(--mut);
+  pointer-events: none;
+}
+.srch input {
+  width: 100%;
+  padding: 10px 38px 10px 42px;
+  border-radius: 99px;
+  border: 1.5px solid var(--line);
+  background: var(--tint);
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.srch input:focus {
+  background: var(--card);
+  border-color: var(--ink);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(17,18,16,0.08);
+}
+.srch-clr {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(17,18,16,0.1);
+  color: var(--ink);
+  font-size: 0.8rem;
+  display: none;
+  place-items: center;
+}
+.srch-clr.on { display: grid; }
+
+.hd-actions { display: flex; gap: 10px; align-items: center; }
+.ib {
+  border: 1.5px solid var(--ink);
+  background: var(--card);
+  border-radius: 99px;
+  padding: 8px 15px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  transition: background 0.18s, color 0.18s, transform 0.12s;
+}
+.ib:hover, .ib[aria-pressed=true] {
+  background: var(--ink);
+  color: var(--y);
+}
+.ib:active { transform: scale(0.97); }
+.cnt {
+  background: var(--y);
+  color: var(--ink);
+  border-radius: 99px;
+  min-width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0 6px;
+}
+
+
+/* Hero Slider */
+.hero {
+  margin-top: 18px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--ink);
+  position: relative;
+  box-shadow: var(--shadow-md);
+  width: 100%;
+  height: auto;
+  min-height: 0;
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  transition: opacity 0.3s ease;
+}
+
+.hero img.f {
+  opacity: 0.2;
+}
+
+.hero-nav {
+  position: absolute;
+  bottom: 14px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(17, 18, 16, 0.72);
+  backdrop-filter: blur(8px);
+  padding: 6px 10px;
+  border-radius: 99px;
+}
+
+.hero-nav.hide { display: none; }
+
+.h-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 99px;
+  border: 0;
+  background: rgba(255,255,255,0.4);
+  padding: 0;
+  transition: width 0.25s, background 0.25s;
+}
+
+.h-dot[aria-pressed=true] {
+  width: 24px;
+  background: var(--y);
+}
+
+.h-arr {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255,255,255,0.9);
+  color: var(--ink);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.hero:hover .h-arr { opacity: 1; }
+.h-arr:hover { background: var(--y); }
+.h-arr.prev { left: 14px; }
+.h-arr.next { right: 14px; }
+.h-arr.hide { display: none; }
+
+/* Club Selector */
+.clubs {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  margin: 18px 0 0;
+  padding: 4px 2px 8px;
+  scrollbar-width: thin;
+  align-items: stretch;
+}
+
+.cb {
+  flex: 1 0 105px;
+  min-height: 130px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-bottom: 5px solid transparent;
+  border-radius: 14px;
+  padding: 12px 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.cb img, .cb i {
+  height: 44px;
+  width: 44px;
+  object-fit: contain;
+  display: grid;
+  place-items: center;
+  font: 800 1.6rem "Big Shoulders Display";
+  font-style: normal;
+}
+
+.cb:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink);
+  box-shadow: var(--shadow-md);
+}
+
+.cb[aria-pressed=true] {
+  border-color: var(--ink);
+  border-bottom-color: var(--c);
+  background: #fffdf5;
+}
+
+
+/* Section Header & Filter Controls */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  margin: 30px 0 16px;
+}
+.head h2 {
+  font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+  border-left: 9px solid var(--club);
+  padding-left: 14px;
+  transition: border-color 0.25s;
+}
+.head-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--mut);
+  font-weight: 500;
+}
+
+.ctl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 20px;
+  background: var(--card);
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.chip {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 7px 15px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: all 0.16s;
+}
+.chip:hover { border-color: var(--ink); }
+.chip[aria-pressed=true] {
+  background: var(--ink);
+  color: var(--y);
+  border-color: var(--ink);
+}
+.ctl-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rst-mini {
+  border: 0;
+  background: rgba(217, 28, 43, 0.1);
+  color: var(--red);
+  padding: 7px 12px;
+  border-radius: 99px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.rst-mini:hover { background: rgba(217, 28, 43, 0.18); }
+select {
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+/* Product Grid & Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 18px;
+}
+.card-wrap {
+  position: relative;
+  display: flex;
+}
+.p {
+  position: relative;
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.p:hover {
+  transform: translateY(-4px);
+  border-color: var(--ink);
+  box-shadow: var(--shadow-md);
+}
+.p .im {
+  aspect-ratio: 4/5;
+  background: var(--tint);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+}
+.p .im img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+.p:hover .im img { transform: scale(1.04); }
+
+.badge-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  background: var(--ink);
+  color: var(--y);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 9px;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.badge-tag.woman { background: #881337; color: #fff; }
+.badge-tag.retro { background: #1e3a8a; color: #fff; }
+.badge-tag.boot { background: var(--y); color: var(--ink); }
+
+.p .b {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+.p small {
+  color: var(--mut);
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.p h3 {
+  font-size: 1.28rem;
+  line-height: 1.12;
+  margin-top: 2px;
+}
+.p span.d {
+  font-size: 0.86rem;
+  color: var(--mut);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 2px;
+}
+.p-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pr { font-size: 1.5rem; }
+.quick-lbl {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--mut);
+  background: var(--tint);
+  padding: 4px 10px;
+  border-radius: 99px;
+  transition: background 0.18s, color 0.18s;
+}
+.p:hover .quick-lbl {
+  background: var(--y);
+  color: var(--ink);
+}
+
+.hr {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(17,18,16,0.08);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(4px);
+  font-size: 1.15rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  transition: transform 0.15s, background 0.15s;
+}
+.hr:hover { transform: scale(1.08); background: #fff; }
+.hr[aria-pressed=true] { color: var(--red); border-color: rgba(217,28,43,0.25); }
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 56px 20px;
+  background: var(--card);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--line);
+  color: var(--mut);
+}
+.empty h3 { font-size: 1.8rem; color: var(--ink); margin-bottom: 6px; }
+
+/* Buttons */
+.btn {
+  border: 2px solid var(--ink);
+  background: var(--y);
+  color: var(--ink);
+  border-radius: 99px;
+  padding: 11px 22px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.18s, color 0.18s, transform 0.12s;
+}
+.btn:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--y);
+}
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.btn.alt { background: transparent; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* About / Stats Band */
+.band {
+  background: var(--ink);
+  color: #e8e9e4;
+  margin-top: 64px;
+  padding: 56px 0;
+}
+.band .w {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 44px;
+  align-items: center;
+}
+.band-tag {
+  display: inline-block;
+  background: rgba(255,212,0,0.14);
+  color: var(--y);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+.band h2 {
+  font-size: clamp(2.2rem, 4vw, 2.9rem);
+  color: #fff;
+  margin-bottom: 14px;
+}
+.band p { max-width: 58ch; color: #c9cac4; line-height: 1.65; }
+.trust-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.trust-pills span {
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: rgba(255,255,255,0.07);
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: #f0f1ec;
+}
+.st {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.st-box {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 20px;
+}
+.st b {
+  display: block;
+  font: 800 2.8rem/1 "Big Shoulders Display";
+  color: var(--y);
+  margin-bottom: 4px;
+}
+.st span { font-size: 0.9rem; color: #c9cac4; }
+
+/* Contact Section */
+.ct {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 56px;
+}
+.ct > div {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+.ct h2 { font-size: 2.2rem; margin-bottom: 4px; }
+.ct iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 310px;
+  border: 0;
+  border-radius: 12px;
+}
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.86rem;
+  margin: 12px 0 5px;
+}
+input, textarea {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  transition: border-color 0.2s, background 0.2s;
+}
+input:focus, textarea:focus {
+  background: var(--card);
+  border-color: var(--ink);
+  outline: none;
+}
+.note { font-size: 0.84rem; color: var(--mut); margin-top: 8px; }
+.note.ok { color: var(--green); font-weight: 600; }
+
+/* Footer */
+footer {
+  margin-top: 64px;
+  background: var(--ink);
+  color: #c9cac4;
+  padding: 38px 0;
+  font-size: 0.9rem;
+}
+footer .w {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  justify-content: space-between;
+  align-items: center;
+}
+footer img {
+  height: 68px;
+  width: 68px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 14px;
+  padding: 4px;
+}
+footer a {
+  margin-right: 16px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.15s;
+}
+footer a:hover { color: var(--y); }
+
+/* Cart Drawer */
+.sh {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 18, 16, 0.55);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  z-index: 35;
+}
+.sh.on { opacity: 1; pointer-events: auto; }
+
+aside {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(440px, 100%);
+  background: var(--card);
+  z-index: 36;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+}
+aside.on { transform: none; }
+aside .ah {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--line);
+}
+aside h2 { font-size: 2rem; }
+.ship-bar {
+  background: var(--tint);
+  padding: 10px 22px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+}
+.ship-track {
+  height: 6px;
+  background: #d6d9d0;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.ship-fill {
+  height: 100%;
+  background: var(--green);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+#items { flex: 1; overflow: auto; padding: 0 22px; }
+.ci {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ci img {
+  width: 72px;
+  height: 86px;
+  object-fit: contain;
+  background: var(--tint);
+  border-radius: 10px;
+}
+.ci h4 { font-size: 0.96rem; line-height: 1.25; }
+.ci small { color: var(--mut); display: block; margin-top: 2px; }
+.ci-custom {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #fef9c3;
+  border: 1px solid #fde047;
+  color: #713f12;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+.q {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.q button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: none;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.q button:hover { background: var(--ink); color: var(--y); }
+.q .del {
+  margin-left: 6px;
+  border-color: transparent;
+  color: var(--mut);
+  font-size: 0.82rem;
+  width: auto;
+  padding: 0 6px;
+  border-radius: 6px;
+}
+.q .del:hover { background: rgba(217,28,43,0.1); color: var(--red); }
+
+.tot {
+  padding: 18px 22px;
+  border-top: 1px solid var(--line);
+  background: #fafbf9;
+}
+.tot-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.92rem;
+  color: var(--mut);
+  margin-bottom: 6px;
+}
+.tot-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font: 800 1.75rem "Big Shoulders Display";
+  margin: 8px 0 14px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+.tot .btn { width: 100%; }
+
+/* Modals */
+dialog {
+  margin: auto;
+  border: 0;
+  border-radius: var(--radius-lg);
+  padding: 0;
+  width: min(940px, 94vw);
+  max-height: 92vh;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+dialog::backdrop {
+  background: rgba(17, 18, 16, 0.65);
+  backdrop-filter: blur(3px);
+}
+dialog.s { width: min(440px, 92vw); padding: 28px; }
+
+.dg { display: grid; grid-template-columns: 1.05fr 1fr; }
+.gal {
+  background: var(--tint);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gal .big {
+  aspect-ratio: 4/5;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border-radius: 14px;
+  padding: 10px;
+}
+.gal .big img { max-height: 100%; object-fit: contain; }
+.th { display: flex; gap: 8px; flex-wrap: wrap; }
+.th button {
+  width: 64px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: #fff;
+  padding: 3px;
+  transition: border-color 0.15s;
+}
+.th button[aria-pressed=true] { border-color: var(--ink); }
+.th img { aspect-ratio: 1; object-fit: contain; border-radius: 6px; }
+
+.inf {
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+.inf small {
+  color: var(--mut);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.inf h2 { font-size: 2.3rem; }
+.inf ul {
+  padding-left: 18px;
+  color: var(--mut);
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sz-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+}
+.sz-guide {
+  background: none;
+  border: 0;
+  color: var(--mut);
+  text-decoration: underline;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.sz-guide:hover { color: var(--ink); }
+.sz { display: flex; flex-wrap: wrap; gap: 8px; }
+.sz button {
+  min-width: 50px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  font-weight: 700;
+  transition: all 0.15s;
+}
+.sz button:hover { border-color: var(--ink); }
+.sz button[aria-pressed=true] {
+  background: var(--ink);
+  color: var(--y);
+  border-color: var(--ink);
+}
+
+/* Jersey Customization Box */
+.cust-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-top: 4px;
+}
+.cust-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.cust-fields {
+  display: none;
+  grid-template-columns: 1fr 90px;
+  gap: 8px;
+  margin-top: 10px;
+}
+.cust-fields.on { display: grid; }
+.cust-fields input {
+  background: #fff;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.err { color: var(--red); font-weight: 600; font-size: 0.9rem; min-height: 1.3em; }
+.x { position: absolute; top: 12px; right: 12px; z-index: 4; }
+.r { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* Size Guide Table */
+.sg-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+  font-size: 0.9rem;
+}
+.sg-tbl th, .sg-tbl td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: center;
+}
+.sg-tbl th { background: var(--tint); font-weight: 700; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 80px);
+  background: var(--ink);
+  color: var(--y);
+  padding: 12px 22px;
+  border-radius: 99px;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  z-index: 50;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s;
+  opacity: 0;
+}
+.toast.on { transform: translate(-50%, 0); opacity: 1; }
+
+@media (max-width: 860px) {
+  .top .w > .top-badge { display: none; }
+  .srch { order: 5; flex-basis: 100%; max-width: none; }
+  .hd { flex-wrap: wrap; }
+  .hd-actions { margin-left: auto; }
+  .band .w, .ct, .dg { grid-template-columns: 1fr; }
+  .ib .t { display: none; }
+  .cb { flex-basis: 88px; }
+  .h-arr { opacity: 1; width: 32px; height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="w">
+    <span class="top-badge"><span class="top-dot"></span>2024/25 Sezonu Orijinal Formalar &amp; Yeni Nesil Kramponlar · 3.000 TL Üzeri Ücretsiz Kargo</span>
+    <div class="top-links">
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a href="#iletisim">Mağaza &amp; İletişim</a>
+    </div>
+  </div>
+</div>
+
+<header class="m">
+  <div class="w hd">
+    <a class="lg" href="#" id="logoReset" aria-label="KNGL Forma ana sayfa">
+      <img src="img/logoo.webp" alt="KNGL Forma">
+      <div class="lg-txt">
+        <strong>KNGL FORMA</strong>
+        <span>Pro Football Store</span>
+      </div>
+    </a>
+    <div class="srch">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="Takım, oyuncu, sezon veya krampon ara..." aria-label="Ürün ara">
+      <button class="srch-clr" id="qClr" type="button" aria-label="Aramayı temizle">✕</button>
+    </div>
+    <div class="hd-actions">
+      <button class="ib" id="fb" aria-pressed="false" aria-label="Favoriler">♥ <span class="t">Favoriler</span><span class="cnt" id="fc">0</span></button>
+      <button class="ib" id="cb" aria-label="Sepeti aç"><span class="t">Sepetim</span><span aria-hidden="true">🛍</span><span class="cnt" id="cc">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="w">
+  <div class="hero" id="heroWrap">
+    <img id="hero" src="img/banner4.webp" alt="KNGL Forma 2024/25 Sezonu Kampanyası">
+    <button class="h-arr prev" id="hPrev" type="button" aria-label="Önceki banner">‹</button>
+    <button class="h-arr next" id="hNext" type="button" aria-label="Sonraki banner">›</button>
+    <div class="hero-nav" id="hDots" role="group" aria-label="Kampanya slaytları"></div>
+  </div>
+
+  <nav class="clubs" id="clubs" aria-label="Kulüp filtreleri"></nav>
+
+  <div class="head">
+    <div><h2 id="ttl">Tüm ürünler</h2></div>
+    <div class="head-meta"><span id="rc"></span></div>
+  </div>
+
+  <div class="ctl" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="band" id="hakkimizda">
+  <div class="w">
+    <div>
+      <span class="band-tag">2007'den Beri Sahada</span>
+      <h2>Formanı sahaya taşıyan mağaza</h2>
+      <p>10 yılı aşkın birikimiyle KNGL Forma, dünya markalarını Türk uzmanlığı ve ulaşılabilir fiyatlarla futbolseverlere sunuyor. İlk mağazamızı 2007 Eylül ayında İstanbul Ümraniye’de açtık, 2013’te online satışa başladık. Satış öncesi ve sonrası destekle her sezon taraftarların yanındayız.</p>
+      <div class="trust-pills">
+        <span>✓ %100 Orijinal Lisanslı Ürün</span>
+        <span>✓ Özel İsim &amp; Numara Baskı</span>
+        <span>✓ 14 Gün Kolay Değişim</span>
+      </div>
+    </div>
+    <div class="st">
+      <div class="st-box"><b>17+</b><span>yıllık futbol perakende deneyimi</span></div>
+      <div class="st-box"><b>4</b><span>ülkede aktif teslimat ağı</span></div>
+      <div class="st-box"><b>30+</b><span>fiziksel mağaza ve satış noktası</span></div>
+      <div class="st-box"><b>10M+</b><span>yıllık futbolsever ziyaretçi</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="w ct" id="iletisim">
+  <div>
+    <h2>Bize yazın</h2>
+    <p class="note">Beden danışmanlığı, özel baskı talepleri, öneri ve şikayetleriniz için</p>
+    <form id="cf">
+      <label for="cn">Ad soyad</label>
+      <input id="cn" placeholder="Örn: Ahmet Yılmaz" required>
+      <label for="ce">E-posta</label>
+      <input id="ce" type="email" placeholder="ornek@eposta.com" required>
+      <label for="cm">Mesajınız</label>
+      <textarea id="cm" rows="3" placeholder="Sorunuzu veya talebinizi yazın..." required></textarea>
+      <button class="btn" style="margin-top:16px">Mesajı gönder</button>
+      <p class="note ok" id="cs" role="status"></p>
+    </form>
+  </div>
+  <div>
+    <iframe title="KNGL Forma mağaza konumu" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3009.56154942339!2d28.975355975185387!3d41.03484741778975!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab760eb80050f%3A0xa1fd5f3892bd1716!2zSMO8c2V5aW5hxJ9hLCBOZXZpemFkZSBTay4sIDM0NDM1IEJleW_En2x1L8Swc3RhbmJ1bA!5e0!3m2!1str!2str!4v1716375595551!5m2!1str!2str"></iframe>
+  </div>
+</div>
+
+<footer>
+  <div class="w">
+    <div style="display:flex;align-items:center;gap:16px">
+      <img src="img/logoo.webp" alt="KNGL Forma">
+      <div>
+        <strong style="color:#fff">KNGL Forma Spor Mağazacılık</strong><br>
+        Marmara Park AVM, Mevlana Sk. No:31, Esenyurt/İstanbul<br>
+        (0212) 997 34 58 · knglforma@gmail.com
+      </div>
+    </div>
+    <div>
+      <div style="margin-bottom:8px;color:#fff;font-weight:600">Yetkili Satış Markaları</div>
+      Nike · Puma · adidas · New Balance · Joma · Hummel · Macron
+      <div style="margin-top:10px">
+        <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.x.com" target="_blank" rel="noopener">X</a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="sh" id="sh"></div>
+<aside id="cart" aria-label="Sepet" aria-hidden="true">
+  <div class="ah">
+    <h2>Sepetiniz</h2>
+    <button class="ib" id="cx" aria-label="Sepeti kapat">✕</button>
+  </div>
+  <div class="ship-bar" id="shipBar"></div>
+  <div id="items"></div>
+  <div class="tot">
+    <div class="tot-row"><span>Ara Toplam</span><span id="subTot"></span></div>
+    <div class="tot-row"><span>Kargo</span><span id="shipCost"></span></div>
+    <div class="tot-main"><span>Genel Toplam</span><span id="tt"></span></div>
+    <button class="btn" id="go">Ödemeye geç</button>
+  </div>
+</aside>
+
+<dialog id="pd" aria-label="Ürün detayı">
+  <button class="ib x" data-close aria-label="Kapat">✕</button>
+  <div class="dg" id="pdb"></div>
+</dialog>
+
+<dialog class="s" id="sgd" aria-label="Beden tablosu">
+  <button class="ib x" data-close aria-label="Kapat">✕</button>
+  <h2 style="font-size:2rem">Beden Rehberi</h2>
+  <p class="note">Standart Avrupa kalıbıdır. Rahat kesim tercih ediyorsanız bir beden büyük seçebilirsiniz.</p>
+  <table class="sg-tbl">
+    <thead><tr><th>Beden</th><th>Göğüs (cm)</th><th>Bel (cm)</th><th>Boy (cm)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>XS</strong></td><td>84 - 88</td><td>72 - 76</td><td>165 - 170</td></tr>
+      <tr><td><strong>S</strong></td><td>88 - 96</td><td>76 - 84</td><td>170 - 176</td></tr>
+      <tr><td><strong>M</strong></td><td>96 - 104</td><td>84 - 92</td><td>176 - 182</td></tr>
+      <tr><td><strong>L</strong></td><td>104 - 112</td><td>92 - 100</td><td>182 - 188</td></tr>
+      <tr><td><strong>XL</strong></td><td>112 - 120</td><td>100 - 108</td><td>188 - 194</td></tr>
+      <tr><td><strong>XXL</strong></td><td>120 - 128</td><td>108 - 116</td><td>194+</td></tr>
+    </tbody>
+  </table>
+</dialog>
+
+<dialog class="s" id="pay" aria-label="Ödeme ekranı">
+  <form id="pf">
+    <h2 style="font-size:2.2rem">Güvenli Ödeme</h2>
+    <p class="note" id="paySummary" style="font-weight:600;color:var(--ink)"></p>
+    <label for="pa">Teslimat adresi</label>
+    <input id="pa" placeholder="Mahalle, sokak, bina no, ilçe/il" autocomplete="street-address" required>
+    <label for="pn">Kart üzerindeki ad soyad</label>
+    <input id="pn" placeholder="AD SOYAD" autocomplete="cc-name" required>
+    <label for="pc">Kart numarası</label>
+    <input id="pc" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" pattern="[0-9 ]{19}" maxlength="19" required>
+    <div class="r">
+      <div><label for="pe">Son kullanma</label><input id="pe" placeholder="AA/YY" pattern="(0[1-9]|1[0-2])/[0-9]{2}" maxlength="5" required></div>
+      <div><label for="pv">CVV</label><input id="pv" inputmode="numeric" placeholder="000" pattern="[0-9]{3}" maxlength="3" required></div>
+    </div>
+    <p class="note">Demo ödeme ekranıdır; kart bilgileriniz kaydedilmez.</p>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <button class="btn alt" type="button" data-close>Vazgeç</button>
+      <button class="btn" style="flex:1">Siparişi Tamamla</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="ts" role="status"></div>
+
+<script>
+const P=[
+  {"c":"liv","t":"forma","w":0,"n":"NIKE Liverpool YENİ 2024/2025","d":"Erkek İç Saha Forma","p":2700,"m":["icsaha"],"s":"k","i":0},
+  {"c":"gs","t":"forma","w":0,"n":"PUMA Galatasaray 2024/25","d":"Erkek İç Saha Forma","p":2900,"m":["gsic"],"s":"k","i":1},
+  {"c":"int","t":"forma","w":0,"n":"NIKE Inter YENİ 2024/2025","d":"Erkek İç Saha Forma","p":2700,"m":["interic"],"s":"k","i":2},
+  {"c":"ars","t":"forma","w":0,"n":"adidas Arsenal 2024/25","d":"Yeni Sezon! İç Saha Forma","p":2800,"m":["arsenalforma"],"s":"k","i":3},
+  {"c":"bar","t":"forma","w":0,"n":"NIKE Barcelona 2024/25","d":"Yeni Sezon! İç Saha Forma","p":2800,"m":["barcaic"],"s":"k","i":4},
+  {"c":"juv","t":"forma","w":0,"n":"Kenan Yildiz (10)","d":"Juventus 2024/25 oyuncu forması","p":3000,"m":["kenanyildiz","forma10","forma10dep","forma10th"],"s":"k","l":["Oyuncu","İç saha","Deplasman","Üçüncü"],"i":5},
+  {"c":"dig","t":"forma","w":0,"n":"PUMA Fenerbahçe 2024/25","d":"Çubuklu İç Saha Forma","p":2650,"m":["fbformaa"],"s":"k","i":6},
+  {"c":"","t":"krampon","w":0,"n":"Nike Mercurial Superfly 10 Elite","d":"FG yüksek bilekli krampon. Hız için tasarlandı; hafif ve dayanıklı yapısıyla sahada fark yaratır.","p":11999.9,"m":["krampon1","krampon1-2","krampon1-3","krampon1-4"],"s":"b","l":["Ana görsel","Görsel 2","Görsel 3","Görsel 4"],"i":7},
+  {"c":"liv","t":"forma","w":0,"n":"NIKE Liverpool YENİ 2024/2025","d":"Siyah Kaleci Forması","p":1000,"m":["deplasman"],"s":"k","i":8},
+  {"c":"gs","t":"forma","w":0,"n":"NIKE Galatasaray 2023/24","d":"100.Yıl Forma","p":2500,"m":["100"],"s":"k","i":9},
+  {"c":"int","t":"forma","w":0,"n":"NIKE Inter YENİ 2024/2025","d":"Erkek Deplasman Forma","p":2700,"m":["interdep"],"s":"k","i":10},
+  {"c":"ars","t":"ust","w":0,"n":"adidas Arsenal 2024/25","d":"Erkek Antrenman Ceketi","p":3000,"m":["arsenalceket"],"s":"k","i":11},
+  {"c":"bar","t":"forma","w":0,"n":"NIKE Barcelona 2024/25","d":"Erkek, Deplasman Forma","p":2800,"m":["barcadep"],"s":"k","i":12},
+  {"c":"juv","t":"forma","w":0,"n":"Dušan Vlahović (9)","d":"Juventus 2024/25 oyuncu forması","p":3200,"m":["vlahovic","dusan1","dusan2","dusan3"],"s":"k","l":["Oyuncu","İç saha","Deplasman","Üçüncü"],"i":13},
+  {"c":"dig","t":"forma","w":0,"n":"adidas Arsenal 2024/25","d":"İç Saha Forma","p":2800,"m":["arsenalforma"],"s":"k","i":14},
+  {"c":"","t":"krampon","w":0,"n":"PUMA Future 7 Ultimate","d":"Volume Up serisi FG/AG krampon. Yaratıcılığı ve özgürlüğü kutlayan cesur, parlak tasarım.","p":9999.9,"m":["krampon2","krampon2-1","krampon2-2","krampon2-3"],"s":"b","l":["Ana görsel","Görsel 2","Görsel 3","Görsel 4"],"i":15},
+  {"c":"liv","t":"forma","w":1,"n":"NIKE Liverpool YENİ 2024/2025","d":"Kadın İç Saha Forma","p":2800,"m":["woman"],"s":"w","i":16},
+  {"c":"gs","t":"forma","w":0,"n":"PUMA Galatasaray 2024/25","d":"Erkek Deplasman Forma","p":2900,"m":["gsdep"],"s":"k","i":17},
+  {"c":"int","t":"forma","w":0,"n":"NIKE Inter YENİ 2024/2025","d":"Üçüncü Forma","p":2700,"m":["interthird"],"s":"k","i":18},
+  {"c":"ars","t":"ust","w":0,"n":"adidas Arsenal 23/24","d":"Geri Dönüştürülmüş Erkek Ceket","p":2000,"m":["arsenalmont"],"s":"k","i":19},
+  {"c":"bar","t":"forma","w":0,"n":"NIKE Barcelona 2024/25","d":"Erkek, Üçüncü Forma","p":2800,"m":["barca3"],"s":"k","i":20},
+  {"c":"juv","t":"forma","w":0,"n":"Nicolás González (11)","d":"Juventus 2024/25 oyuncu forması","p":2700,"m":["nicolas","nicoic","nico2","nico3"],"s":"k","l":["Oyuncu","İç saha","Deplasman","Üçüncü"],"i":21},
+  {"c":"dig","t":"forma","w":0,"n":"PUMA Manchester United 2024/25","d":"İç Saha Forma","p":2700,"m":["manuforma"],"s":"k","i":22},
+  {"c":"","t":"krampon","w":0,"n":"Nike Tiempo Legend 10 Elite","d":"Düşük bilekli yumuşak zemin kramponu. FlyTouch Plus deri ayağa uyum sağlar, yağışlı havada da kavrar.","p":10999.9,"m":["krampon3","krampon3-1","krampon3-2","krampon3-3"],"s":"b","l":["Ana görsel","Görsel 2","Görsel 3","Görsel 4"],"i":23},
+  {"c":"liv","t":"ust","w":0,"n":"NIKE Liverpool YENİ 2024/2025","d":"Erkek Antrenman Ceketi","p":2500,"m":["ceket"],"s":"k","i":24},
+  {"c":"gs","t":"forma","w":0,"n":"PUMA Galatasaray 2024/25","d":"Erkek Üçüncü Forma","p":2900,"m":["gsthird"],"s":"k","i":25},
+  {"c":"int","t":"ust","w":0,"n":"NIKE Inter Ceket","d":"Erkek Su Geçirmez Ceket","p":3200,"m":["interceket"],"s":"k","i":26},
+  {"c":"ars","t":"ust","w":0,"n":"adidas Arsenal Orijinal","d":"Erkek Üst Hoodie","p":1850,"m":["sweat"],"s":"k","i":27},
+  {"c":"bar","t":"ust","w":0,"n":"NIKE Barça Antrenman Ceket","d":"Erkek, Maç Önü Ceketi","p":3000,"m":["barcaceket"],"s":"k","i":28},
+  {"c":"juv","t":"forma","w":0,"n":"Teun Koopmeiners (8)","d":"Juventus 2024/25 oyuncu forması","p":3200,"m":["koop","81","82","83"],"s":"k","l":["Oyuncu","İç saha","Deplasman","Üçüncü"],"i":29},
+  {"c":"dig","t":"forma","w":0,"n":"PUMA Borussia Dortmund 2024/25","d":"İç Saha Forma","p":2200,"m":["bvbic"],"s":"k","i":30},
+  {"c":"","t":"krampon","w":0,"n":"PUMA King Ultimate Cruyff","d":"FG/AG krampon. Johan Cruyff'u anan, ikonik tasarım öğelerini yenilikçi malzemelerle buluşturan sürüm.","p":8999.9,"m":["krampon4","krampon4-1","krampon4-2","krampon4-3"],"s":"b","l":["Ana görsel","Görsel 2","Görsel 3","Görsel 4"],"i":31},
+  {"c":"liv","t":"forma","w":0,"n":"NIKE Liverpool 23/24","d":"Erkek Deplasman Forma","p":2200,"m":["luisdiaz"],"s":"k","i":32},
+  {"c":"gs","t":"ust","w":0,"n":"Galatasaray Mont","d":"Erkek, Siyah","p":2400,"m":["gsceket"],"s":"k","i":33},
+  {"c":"int","t":"ust","w":0,"n":"NIKE Inter UCL Ceket","d":"Erkek Şampiyonlar Ligi Ceket","p":3500,"m":["interceket2"],"s":"k","i":34},
+  {"c":"ars","t":"ust","w":1,"n":"Arsenal Top Pijama","d":"Siyah, Kadın","p":800,"m":["arsenalkadin"],"s":"w","i":35},
+  {"c":"bar","t":"ust","w":0,"n":"NIKE Barcelona Anthem Ceket","d":"Erkek, 24/25","p":3500,"m":["barcaceket2"],"s":"k","i":36},
+  {"c":"juv","t":"forma","w":0,"n":"Douglas Luiz (26)","d":"Juventus 2024/25 oyuncu forması","p":3500,"m":["luiz","luiz1","luiz2","luiz3"],"s":"k","l":["Oyuncu","İç saha","Deplasman","Üçüncü"],"i":37},
+  {"c":"dig","t":"forma","w":0,"n":"adidas Real Madrid 2023/2024","d":"İç Saha Forma","p":2500,"m":["realic"],"s":"k","i":38},
+  {"c":"","t":"krampon","w":0,"n":"adidas F50 Elite SG","d":"Yumuşak zemin için SG krampon. Hafif yapı ve yüksek hızda kontrol.","p":11189,"m":["krampon5-png","krampon5-1","krampon5-2","krampon5-3"],"s":"b","l":["Ana görsel","Görsel 2","Görsel 3","Görsel 4"],"i":39},
+  {"c":"liv","t":"forma","w":0,"n":"NIKE Liverpool 23/24","d":"Erkek İç Saha Forma","p":2500,"m":["nunez"],"s":"k","i":40},
+  {"c":"gs","t":"ust","w":0,"n":"Galatasaray Yağmurluk","d":"Erkek, Sarı-Kırmızı","p":2600,"m":["gsceket2"],"s":"k","i":41},
+  {"c":"int","t":"forma","w":0,"n":"NIKE Inter 23/24","d":"Erkek İç Saha Kaleci Forma","p":2500,"m":["interkaleci"],"s":"k","i":42},
+  {"c":"ars","t":"forma","w":1,"n":"Arsenal Retro 92/94","d":"Kadın Retro İç Saha Forma","p":1899,"m":["arsenalretro"],"s":"w","i":43},
+  {"c":"bar","t":"ust","w":1,"n":"NIKE Barcelona Ceket","d":"Kadın, 24/25","p":3200,"m":["barcakadin"],"s":"w","i":44},
+  {"c":"juv","t":"forma","w":0,"n":"Manuel Locatelli (5)","d":"Juventus 2024/25 oyuncu forması","p":2500,"m":["locatelli","loca1","loca2","loca3"],"s":"k","l":["Oyuncu","İç saha","Deplasman","Üçüncü"],"i":45},
+  {"c":"dig","t":"forma","w":0,"n":"NIKE Chelsea 2024/25","d":"İç Saha Forma","p":2000,"m":["chelseaic"],"s":"k","i":46},
+  {"c":"","t":"krampon","w":0,"n":"Nike Mercurial Vapor 16 Elite","d":"SG-Pro düşük bilekli krampon. Air Zoom birimi, defansı aşmak için gereken itiş gücünü verir.","p":11999.9,"m":["krampon6","krampon6-1","krampon6-2","krampon6-3"],"s":"b","l":["Ana görsel","Görsel 2","Görsel 3","Görsel 4"],"i":47},
+  {"c":"liv","t":"ust","w":0,"n":"NIKE LFC 23/24","d":"Erkek Kapüşonlu Mor Rüzgarlık","p":2400,"m":["mor"],"s":"k","i":48},
+  {"c":"gs","t":"ust","w":1,"n":"Galatasaray Kadın Eşofman Altı","d":"Kadın, Eşofman","p":2300,"m":["gskadin"],"s":"w","i":49},
+  {"c":"int","t":"ust","w":1,"n":"NIKE Inter Ceket","d":"Kadın Beyaz Antrenman Ceketi","p":2400,"m":["interkadin"],"s":"w","i":50},
+  {"c":"ars","t":"forma","w":0,"n":"Arsenal Retro 1985","d":"Erkek Centenary İç Saha Forma","p":2000,"m":["arsenalerkek"],"s":"k","i":51},
+  {"c":"bar","t":"ust","w":1,"n":"Barça Blue&Red Eşofman Takımı","d":"Kadın, 24/25","p":2900,"m":["barcakadin2"],"s":"w","i":52},
+  {"c":"juv","t":"forma","w":0,"n":"Gleison Bremer (3)","d":"Juventus 2024/25 oyuncu forması","p":2400,"m":["bremer","bremer1","bremer2","bremer3"],"s":"k","l":["Oyuncu","İç saha","Deplasman","Üçüncü"],"i":53},
+  {"c":"dig","t":"forma","w":0,"n":"adidas Beşiktaş JK 2024/25","d":"İç Saha Forma","p":2500,"m":["bjkic"],"s":"k","i":54},
+  {"c":"liv","t":"ust","w":0,"n":"LFC x LeBron NIKE","d":"Unisex Fermuarlı Basket Üstü","p":2700,"m":["vandijk"],"s":"k","i":55},
+  {"c":"gs","t":"ust","w":1,"n":"Galatasaray Kadın Eşofman Takımı","d":"Kadın, Eşofman","p":2200,"m":["gskadin2"],"s":"w","i":56},
+  {"c":"int","t":"ust","w":1,"n":"NIKE Inter Rüzgarlık","d":"Kadın Mavi Ceket","p":2500,"m":["interkadin2"],"s":"w","i":57},
+  {"c":"ars","t":"ust","w":1,"n":"adidas Arsenal Golf Ceketi","d":"Kadın Golf Ceketi","p":1799,"m":["arsenalust"],"s":"w","i":58},
+  {"c":"bar","t":"ust","w":1,"n":"NIKE Tech Barça","d":"Kadın, Eşofman Takımı 24/25","p":3499,"m":["barcakadin3"],"s":"w","i":59},
+  {"c":"juv","t":"forma","w":0,"n":"Michele Di Gregorio (29)","d":"Juventus 2024/25 oyuncu forması","p":2500,"m":["di29","di29ic","di29dep"],"s":"k","l":["Oyuncu","İç saha","Deplasman"],"i":60}
+];
+
+const CL = {
+  all: ["Tümü", "logoo", 0, "#ffd400"],
+  liv: ["Liverpool", "live", "liverpoolbanner", "#c8102e"],
+  gs: ["Galatasaray", "gs", "gsbanner", "#a90432"],
+  int: ["Inter", "intermilan", "interbanner-jpg", "#0e4f9e"],
+  ars: ["Arsenal", "gunners", "arsenalbanner", "#db0007"],
+  bar: ["Barcelona", "barca", "bannerbarca", "#a50044"],
+  juv: ["Juventus", "juvelogo", "juvebanner", "#111111"],
+  dig: ["Diğer takımlar", "", 0, "#62665e"]
+};
+const TY = { all: "Tümü", forma: "Formalar", ust: "Ceket ve üst", w: "Kadın", krampon: "Kramponlar" };
+const SZ = { k: ["S", "M", "L", "XL", "XXL"], w: ["XS", "S", "M", "L", "XL"], b: ["38", "39", "40", "41", "42", "43", "44"] };
+const BANNERS = [
+  { img: "banner4", alt: "2024/25 Sezonu Tüm Formalar İndirimle KNGL Forma'da" },
+  { img: "banner2", alt: "Galatasaray 100. Yıl Özel Koleksiyonu" },
+  { img: "banner3", alt: "Yeni Sezon Liverpool FC Formaları Satışta" }
+];
+const FREE_SHIP_LIMIT = 3000;
+const SHIP_FEE = 89.9;
+const PRINT_FEE = 250;
+
+const $ = s => document.querySelector(s);
+const tl = n => n.toLocaleString("tr-TR", n % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}) + " TL";
+const ld = (k, d) => { try { return JSON.parse(localStorage[k]) ?? d; } catch (e) { return d; } };
+const sv = (k, v) => { try { localStorage[k] = JSON.stringify(v); } catch (e) {} };
+const cn = p => (CL[p.c] || [""])[0];
+
+let st = { c: "all", t: "all", q: "", s: "rec", f: 0 };
+let C = ld("kf_cart_v2", {});
+let F = ld("kf_fav", []);
+let cur = null, sel = null, hi = 0, ht;
+
+function toast(m) {
+  const t = $("#ts");
+  t.textContent = m;
+  t.classList.add("on");
+  clearTimeout(toast.i);
+  toast.i = setTimeout(() => t.classList.remove("on"), 2400);
+}
+
+function setBanner(idx) {
+  hi = (idx + BANNERS.length) % BANNERS.length;
+  const h = $("#hero");
+  h.classList.add("f");
+  setTimeout(() => {
+    h.src = "img/" + BANNERS[hi].img + ".webp";
+    h.alt = BANNERS[hi].alt;
+    h.classList.remove("f");
+  }, 180);
+  renderDots();
+}
+
+function renderDots() {
+  const isClubBanner = !!CL[st.c][2];
+  $("#hDots").classList.toggle("hide", isClubBanner);
+  $("#hPrev").classList.toggle("hide", isClubBanner);
+  $("#hNext").classList.toggle("hide", isClubBanner);
+  if (!isClubBanner) {
+    $("#hDots").innerHTML = BANNERS.map((b, idx) =>
+      `<button class="h-dot" type="button" data-slide="${idx}" aria-pressed="${idx === hi}" aria-label="Slayt ${idx + 1}"></button>`
+    ).join("");
+  }
+}
+
+function hero() {
+  clearInterval(ht);
+  const h = $("#hero");
+  const b = CL[st.c][2];
+  renderDots();
+  if (b) {
+    h.classList.add("f");
+    setTimeout(() => {
+      h.src = "img/" + b + ".webp";
+      h.alt = CL[st.c][0] + " koleksiyonu";
+      h.classList.remove("f");
+    }, 180);
+    return;
+  }
+  setBanner(hi);
+  if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    ht = setInterval(() => setBanner(hi + 1), 5000);
+  }
+}
+
+function hasActiveFilters() {
+  return st.c !== "all" || st.t !== "all" || st.q.trim() !== "" || st.f === 1 || st.s !== "rec";
+}
+
+function draw() {
+  $("#clubs").innerHTML = Object.entries(CL).map(([k, v]) => {
+    const count = k === "all" ? P.length : P.filter(p => p.c === k).length;
+    return `<button class="cb" type="button" style="--c:${v[3]}" data-c="${k}" aria-pressed="${st.c === k}">
+      ${v[1] ? `<img src="img/${v[1]}.webp" alt="">` : "<i>+</i>"}
+      <span>${v[0]}</span>
+    </button>`;
+  }).join("");
+
+  $("#chips").innerHTML =
+    Object.entries(TY).map(([k, v]) =>
+      `<button class="chip" type="button" data-t="${k}" aria-pressed="${st.t === k}">${v}</button>`
+    ).join("") +
+    `<div class="ctl-right">
+      ${hasActiveFilters() ? `<button class="rst-mini" type="button" data-reset>Filtreleri sıfırla</button>` : ""}
+      <select id="so" aria-label="Sıralama">
+        <option value="rec">Sıralama: Önerilen</option>
+        <option value="asc">Fiyat: Artan</option>
+        <option value="desc">Fiyat: Azalan</option>
+      </select>
+    </div>`;
+
+  $("#so").value = st.s;
+  $("#so").onchange = e => { st.s = e.target.value; list(); };
+  document.documentElement.style.setProperty("--club", CL[st.c][3]);
+  $("#ttl").textContent = st.f ? "Favori ürünlerim" : (st.c === "all" ? "Tüm ürünler" : CL[st.c][0]);
+  list();
+}
+
+function getBadge(p) {
+  if (p.t === "krampon") return `<span class="badge-tag boot">Krampon</span>`;
+  if (p.n.toLowerCase().includes("retro") || p.d.toLowerCase().includes("100.yıl")) return `<span class="badge-tag retro">Özel Seri</span>`;
+  if (p.w) return `<span class="badge-tag woman">Kadın</span>`;
+  return "";
+}
+
+function list() {
+  const q = st.q.trim().toLocaleLowerCase("tr-TR");
+  let r = P.filter(p =>
+    (st.c === "all" || p.c === st.c) &&
+    (st.t === "all" || (st.t === "w" ? p.w : p.t === st.t)) &&
+    (!st.f || F.includes(p.i)) &&
+    (cn(p) + " " + p.n + " " + p.d).toLocaleLowerCase("tr-TR").includes(q)
+  );
+  if (st.s !== "rec") {
+    r = [...r].sort((a, b) => st.s === "asc" ? a.p - b.p : b.p - a.p);
+  }
+  $("#rc").textContent = r.length + " ürün listeleniyor";
+  $("#grid").innerHTML = r.length ? r.map(p => `
+    <div class="card-wrap">
+      ${getBadge(p)}
+      <button class="hr" type="button" data-h="${p.i}" aria-pressed="${F.includes(p.i)}" aria-label="Favorilere ekle: ${p.n}">${F.includes(p.i) ? "♥" : "♡"}</button>
+      <button class="p" type="button" data-o="${p.i}">
+        <span class="im"><img src="img/${p.m[0]}.webp" alt="${p.n}, ${p.d}" loading="lazy"></span>
+        <span class="b">
+          <small>${cn(p) || "Pro Krampon"}</small>
+          <h3>${p.n}</h3>
+          <span class="d">${p.d}</span>
+          <span class="p-foot">
+            <span class="pr">${tl(p.p)}</span>
+            <span class="quick-lbl">İncele</span>
+          </span>
+        </span>
+      </button>
+    </div>
+  `).join("") : `
+    <div class="empty">
+      <h3>${st.f ? "Favori listeniz henüz boş" : "Eşleşen ürün bulunamadı"}</h3>
+      <p>${st.f ? "Beğendiğiniz ürünlerin sağ üstündeki kalp ikonuna tıklayarak buraya ekleyebilirsiniz." : "Farklı bir anahtar kelime deneyebilir veya aktif filtreleri temizleyebilirsiniz."}</p>
+      <br>
+      <button class="btn" type="button" data-reset>Tüm ürünleri göster</button>
+    </div>
+  `;
+}
+
+function detail(i, k = 0) {
+  const p = P[i];
+  cur = p;
+  sel = null;
+  const canPrint = p.t === "forma" && !p.n.includes("(");
+  $("#pdb").innerHTML = `
+    <div class="gal">
+      <div class="big"><img id="bg" src="img/${p.m[k]}.webp" alt="${p.n}"></div>
+      <div class="th">${p.m.length > 1 ? p.m.map((m, j) =>
+        `<button type="button" data-k="${j}" aria-pressed="${j === k}" aria-label="${p.l ? p.l[j] : "Görsel " + (j + 1)}"><img src="img/${m}.webp" alt=""></button>`
+      ).join("") : ""}</div>
+    </div>
+    <div class="inf">
+      <small>${cn(p) || "KNGL Pro Krampon"}</small>
+      <h2>${p.n}</h2>
+      <span class="pr" id="modalPrice" style="font-size:2.1rem">${tl(p.p)}</span>
+      <p style="color:var(--mut)">${p.d}</p>
+      ${p.t === "krampon" ? `<ul><li>Yüksek hızda top kontrolü sağlayan mikro dokulu saya</li><li>Zemin tutuşunu maksimize eden hafif taban plakası</li><li>Nefes alabilir iç astar ve bilek desteği</li></ul>` : `<ul><li>Nefes alabilen ter tutmayan Dri-FIT / AEROREADY kumaş</li><li>Orijinal dokuma kulüp arması ve marka logosu</li></ul>`}
+      <div class="sz-head">
+        <b>${p.t === "krampon" ? "Numara Seçin" : "Beden Seçin"}</b>
+        ${p.t !== "krampon" ? `<button type="button" class="sz-guide" id="openSg">Beden Tablosu</button>` : ""}
+      </div>
+      <div class="sz" id="sz">${SZ[p.s].map(s => `<button type="button" data-z="${s}" aria-pressed="false">${s}</button>`).join("")}</div>
+      ${canPrint ? `
+        <div class="cust-box">
+          <button type="button" class="cust-toggle" id="custToggle" aria-expanded="false">
+            <span>+ İsim &amp; Numara Baskı Ekle (+${tl(PRINT_FEE)})</span>
+            <span id="custArrow">▾</span>
+          </button>
+          <div class="cust-fields" id="custFields">
+            <input id="custName" type="text" maxlength="14" placeholder="FORMA İSMİ (ÖRN: ICARDI)" aria-label="Forma arkası isim">
+            <input id="custNum" type="text" inputmode="numeric" maxlength="2" placeholder="NO (10)" aria-label="Forma numarası">
+          </div>
+        </div>
+      ` : ""}
+      <div class="err" id="er" role="alert"></div>
+      <div style="display:flex;gap:10px;margin-top:auto">
+        <button class="btn" style="flex:1" id="ad" type="button">Sepete ekle</button>
+        <button class="ib" type="button" data-h="${p.i}" aria-pressed="${F.includes(p.i)}" aria-label="Favorilere ekle">${F.includes(p.i) ? "♥" : "♡"}</button>
+      </div>
+    </div>
+  `;
+
+  if (canPrint) {
+    const toggle = $("#custToggle");
+    const fields = $("#custFields");
+    const nameIn = $("#custName");
+    const numIn = $("#custNum");
+    const updatePrice = () => {
+      const hasCustom = nameIn.value.trim() || numIn.value.trim();
+      $("#modalPrice").textContent = tl(p.p + (hasCustom ? PRINT_FEE : 0));
+    };
+    toggle.onclick = () => {
+      const open = fields.classList.toggle("on");
+      toggle.setAttribute("aria-expanded", open);
+      $("#custArrow").textContent = open ? "▴" : "▾";
+      if (!open) { nameIn.value = ""; numIn.value = ""; updatePrice(); }
+    };
+    nameIn.oninput = () => { nameIn.value = nameIn.value.replace(/[^a-zA-ZçğıöşüÇĞİÖŞÜ\s]/g, ""); updatePrice(); };
+    numIn.oninput = () => { numIn.value = numIn.value.replace(/\D/g, ""); updatePrice(); };
+  }
+
+  if ($("#openSg")) {
+    $("#openSg").onclick = () => $("#sgd").showModal();
+  }
+  if (!$("#pd").open) $("#pd").showModal();
+}
+
+function cart() {
+  let sub = 0, n = 0;
+  const entries = Object.entries(C).filter(([, item]) => item.q > 0);
+  $("#items").innerHTML = entries.length ? entries.map(([k, item]) => {
+    const p = P[item.i];
+    const unitPrice = p.p + (item.custom ? PRINT_FEE : 0);
+    sub += unitPrice * item.q;
+    n += item.q;
+    return `
+      <div class="ci">
+        <img src="img/${p.m[0]}.webp" alt="">
+        <div>
+          <h4>${p.n}</h4>
+          <small>${p.d} · ${p.t === "krampon" ? "No" : "Beden"}: ${item.z}</small>
+          ${item.custom ? `<span class="ci-custom">Baskı: ${item.custom}</span>` : ""}
+          <div class="q">
+            <button type="button" data-m="${k}" aria-label="Adet azalt">−</button>
+            <span>${item.q}</span>
+            <button type="button" data-u="${k}" aria-label="Adet arttır">+</button>
+            <button type="button" class="del" data-del="${k}" aria-label="Ürünü sil">Sil</button>
+          </div>
+        </div>
+        <b>${tl(unitPrice * item.q)}</b>
+      </div>
+    `;
+  }).join("") : `<p style="padding:48px 0;text-align:center;color:var(--mut)">Sepetiniz şu an boş.<br>Kulüpleri inceleyip formanızı seçebilirsiniz.</p>`;
+
+  const ship = sub === 0 || sub >= FREE_SHIP_LIMIT ? 0 : SHIP_FEE;
+  const total = sub + ship;
+  $("#subTot").textContent = tl(sub);
+  $("#shipCost").textContent = sub === 0 ? "—" : (ship === 0 ? "Ücretsiz" : tl(ship));
+  $("#tt").textContent = tl(total);
+  $("#cc").textContent = n;
+  $("#go").disabled = !n;
+
+  const pct = Math.min(100, Math.round((sub / FREE_SHIP_LIMIT) * 100));
+  const rem = Math.max(0, FREE_SHIP_LIMIT - sub);
+  $("#shipBar").innerHTML = sub === 0
+    ? `<span>3.000 TL ve üzeri siparişlerde <strong>Ücretsiz Kargo</strong></span><div class="ship-track"><div class="ship-fill" style="width:0%"></div></div>`
+    : (rem > 0
+      ? `<span>Ücretsiz kargo için <strong>${tl(rem)}</strong> daha ürün ekleyin</span><div class="ship-track"><div class="ship-fill" style="width:${pct}%"></div></div>`
+      : `<span style="color:var(--green)">✓ Tebrikler! Siparişinizde <strong>Ücretsiz Kargo</strong> kazandınız.</span><div class="ship-track"><div class="ship-fill" style="width:100%"></div></div>`);
+}
+
+function fav(i) {
+  F = F.includes(i) ? F.filter(x => x !== i) : [...F, i];
+  sv("kf_fav", F);
+  $("#fc").textContent = F.length;
+  toast(F.includes(i) ? "Favorilere eklendi ♥" : "Favorilerden çıkarıldı");
+}
+
+const openCart = o => {
+  $("#cart").classList.toggle("on", o);
+  $("#sh").classList.toggle("on", o);
+  $("#cart").setAttribute("aria-hidden", !o);
+  if (o) $("#cx").focus();
+};
+
+function resetAll() {
+  st = { c: "all", t: "all", q: "", s: "rec", f: 0 };
+  $("#q").value = "";
+  $("#qClr").classList.remove("on");
+  $("#fb").setAttribute("aria-pressed", false);
+  draw();
+  hero();
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const d = b.dataset;
+
+  if (d.c) {
+    st.c = d.c;
+    st.f = 0;
+    $("#fb").setAttribute("aria-pressed", false);
+    draw();
+    hero();
+  } else if (d.t) {
+    st.t = d.t;
+    draw();
+  } else if (d.slide !== undefined) {
+    clearInterval(ht);
+    setBanner(+d.slide);
+  } else if (b.id === "hPrev") {
+    clearInterval(ht);
+    setBanner(hi - 1);
+  } else if (b.id === "hNext") {
+    clearInterval(ht);
+    setBanner(hi + 1);
+  } else if (d.o !== undefined) {
+    detail(+d.o);
+  } else if (d.h !== undefined) {
+    const id = +d.h;
+    fav(id);
+    document.querySelectorAll(`button[data-h="${id}"]`).forEach(btn => {
+      btn.setAttribute("aria-pressed", F.includes(id));
+      btn.textContent = F.includes(id) ? "♥" : "♡";
+    });
+    if (st.f) list();
+  } else if (d.k !== undefined) {
+    detail(cur.i, +d.k);
+  } else if (d.z) {
+    sel = d.z;
+    document.querySelectorAll("#sz button").forEach(x => x.setAttribute("aria-pressed", x.dataset.z === sel));
+    $("#er").textContent = "";
+  } else if (b.id === "ad") {
+    if (!sel) {
+      $("#er").textContent = cur.t === "krampon" ? "Lütfen bir krampon numarası seçin." : "Lütfen bir beden seçin.";
+      return;
+    }
+    const cName = $("#custName") ? $("#custName").value.trim().toUpperCase() : "";
+    const cNum = $("#custNum") ? $("#custNum").value.trim() : "";
+    const customStr = (cName || cNum) ? `${cName} ${cNum}`.trim() : "";
+    const k = `${cur.i}|${sel}|${customStr}`;
+    if (!C[k]) C[k] = { i: cur.i, z: sel, custom: customStr, q: 0 };
+    C[k].q++;
+    sv("kf_cart_v2", C);
+    cart();
+    $("#pd").close();
+    toast(cur.n + " sepete eklendi");
+  } else if (d.u) {
+    C[d.u].q++;
+    sv("kf_cart_v2", C);
+    cart();
+  } else if (d.m) {
+    C[d.m].q--;
+    if (C[d.m].q < 1) delete C[d.m];
+    sv("kf_cart_v2", C);
+    cart();
+  } else if (d.del) {
+    delete C[d.del];
+    sv("kf_cart_v2", C);
+    cart();
+    toast("Ürün sepetten çıkarıldı");
+  } else if (d.reset !== undefined) {
+    resetAll();
+  } else if (d.close !== undefined) {
+    b.closest("dialog").close();
+  }
+});
+
+$("#logoReset").onclick = e => { e.preventDefault(); resetAll(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+$("#q").oninput = e => {
+  st.q = e.target.value;
+  $("#qClr").classList.toggle("on", st.q.length > 0);
+  draw();
+};
+$("#qClr").onclick = () => {
+  st.q = "";
+  $("#q").value = "";
+  $("#qClr").classList.remove("on");
+  draw();
+  $("#q").focus();
+};
+$("#fb").onclick = e => {
+  st.f = st.f ? 0 : 1;
+  e.currentTarget.setAttribute("aria-pressed", !!st.f);
+  draw();
+  $("#grid").scrollIntoView();
+};
+$("#cb").onclick = () => openCart(true);
+$("#cx").onclick = $("#sh").onclick = () => openCart(false);
+document.addEventListener("keydown", e => { if (e.key === "Escape") openCart(false); });
+
+// Close dialogs on backdrop click
+document.querySelectorAll("dialog").forEach(dlg => {
+  dlg.addEventListener("click", e => {
+    if (e.target === dlg) dlg.close();
+  });
+});
+
+$("#go").onclick = () => {
+  openCart(false);
+  $("#paySummary").textContent = "Ödenecek Tutar: " + $("#tt").textContent;
+  $("#pay").showModal();
+};
+$("#pc").oninput = e => e.target.value = e.target.value.replace(/\D/g, "").slice(0, 16).replace(/(.{4})/g, "$1 ").trim();
+$("#pe").oninput = e => {
+  let v = e.target.value.replace(/\D/g, "").slice(0, 4);
+  e.target.value = v.length > 2 ? v.slice(0, 2) + "/" + v.slice(2) : v;
+};
+$("#pf").onsubmit = e => {
+  e.preventDefault();
+  C = {};
+  sv("kf_cart_v2", C);
+  cart();
+  $("#pay").close();
+  e.target.reset();
+  toast("Siparişiniz başarıyla alındı, teşekkürler!");
+};
+$("#cf").onsubmit = e => {
+  e.preventDefault();
+  $("#cs").textContent = "Mesajınız bize ulaştı, müşteri temsilcimiz en kısa sürede dönüş yapacaktır.";
+  e.target.reset();
+};
+
+$("#fc").textContent = F.length;
+draw();
+hero();
+cart();
+</script>
+</body>
+</html>
